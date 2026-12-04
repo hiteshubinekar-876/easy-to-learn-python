@@ -2,7 +2,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import CodeIcon from '@mui/icons-material/Code';
 import DataObjectIcon from '@mui/icons-material/DataObject';
-import GitHubIcon from '@mui/icons-material/GitHub';
+import FeedbackOutlinedIcon from '@mui/icons-material/FeedbackOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import PsychologyIcon from '@mui/icons-material/Psychology';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
@@ -11,11 +11,11 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Container from '@mui/material/Container';
-import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+import pythonLogo from './assets/python-logo.png';
 import QuestionCard from './components/question-card';
 import QuizSidebar from './components/quiz-sidebar';
 import questionsJson from './data/questions.json';
@@ -36,6 +36,8 @@ import {
 
 const quizData = parseQuizData(questionsJson);
 const pythonThumbnailUrl = 'https://cdn.create-learn.us/python/python4.jpg';
+const feedbackFormUrl =
+  'https://docs.google.com/forms/d/e/1FAIpQLScb-Yd2cDfdBMVCYqvwDVx8IZrwrOP9Jdmh_oMQBMxG3P4vMA/viewform?usp=publish-editor';
 
 const pythonBenefits = [
   {
@@ -168,22 +170,29 @@ export default function App() {
         >
           <Stack direction="row" sx={{ alignItems: 'center', gap: 1.25 }}>
             <Box
-              aria-hidden
               sx={{
                 display: 'grid',
                 placeItems: 'center',
                 width: 36,
                 height: 36,
                 borderRadius: 1,
-                color: '#0f172a',
                 bgcolor: '#ffffff',
                 border: '1px solid rgba(37,99,235,0.2)',
                 boxShadow:
                   '0 0 26px rgba(56,189,248,0.24), inset 0 -4px 0 rgba(34,197,94,0.24)',
-                fontWeight: 900,
               }}
             >
-              py
+              <Box
+                component="img"
+                src={pythonLogo}
+                alt="Python logo"
+                sx={{
+                  display: 'block',
+                  width: 24,
+                  height: 24,
+                  objectFit: 'contain',
+                }}
+              />
             </Box>
             <Box>
               <Typography
@@ -195,42 +204,6 @@ export default function App() {
                 by Create & Learn
               </Typography>
             </Box>
-          </Stack>
-          <Stack
-            direction="row"
-            sx={{
-              alignItems: 'center',
-              gap: { xs: 1, sm: 1.5 },
-              flexWrap: 'wrap',
-              typography: 'body2',
-              '& a': {
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 0.5,
-                fontWeight: 700,
-                textDecoration: 'none',
-                color: '#1e3a8a',
-                '&:hover': { color: '#1f8f4d' },
-              },
-            }}
-          >
-            <Link
-              href="https://www.create-learn.us/python-for-kids"
-              target="_blank"
-            >
-              Python classes
-              <OpenInNewIcon sx={{ fontSize: 14 }} />
-            </Link>
-            <Link
-              href="https://www.create-learn.us/coding-for-kids/free-classes"
-              target="_blank"
-            >
-              Free classes
-              <OpenInNewIcon sx={{ fontSize: 14 }} />
-            </Link>
-            <Link href="https://www.create-learn.us/" target="_blank">
-              Main site
-            </Link>
           </Stack>
         </Container>
       </Box>
@@ -493,41 +466,82 @@ export default function App() {
             </Stack>
           </Stack>
         </Stack>
-      </Container>
 
-      <Box component="footer" sx={{ pb: 4 }}>
-        <Container maxWidth="lg">
+        <Box
+          component="section"
+          aria-labelledby="feedback-heading"
+          sx={{
+            mt: 4,
+            border: '1px solid rgba(37,99,235,0.14)',
+            borderRadius: 1,
+            bgcolor: 'rgba(255,255,255,0.84)',
+            boxShadow: '0 18px 42px -34px rgba(37,99,235,0.42)',
+            p: { xs: 2.5, sm: 3 },
+          }}
+        >
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
             sx={{
               alignItems: { xs: 'flex-start', sm: 'center' },
               justifyContent: 'space-between',
-              gap: 1.5,
-              color: '#52677f',
+              gap: 2,
             }}
           >
-            <Typography variant="body2">
-              Open-source Python practice inspired by{' '}
-              <Link
-                href="https://www.create-learn.us/python-for-kids"
-                target="_blank"
-                sx={{ color: 'inherit', fontWeight: 700 }}
+            <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 1.5 }}>
+              <Box
+                aria-hidden
+                sx={{
+                  display: 'grid',
+                  placeItems: 'center',
+                  width: 40,
+                  height: 40,
+                  flexShrink: 0,
+                  borderRadius: 1,
+                  color: '#2563eb',
+                  bgcolor: 'rgba(219,234,254,0.75)',
+                  border: '1px solid rgba(37,99,235,0.18)',
+                }}
               >
-                Create & Learn Python classes for kids
-              </Link>
-              .
-            </Typography>
-            <Link
-              href="https://github.com/CreateLearn/python-quiz"
+                <FeedbackOutlinedIcon />
+              </Box>
+              <Box>
+                <Typography
+                  id="feedback-heading"
+                  component="h2"
+                  variant="h6"
+                  sx={{ color: '#102033', fontWeight: 900 }}
+                >
+                  Feedback
+                </Typography>
+                <Typography sx={{ color: '#52677f', mt: 0.25 }} variant="body2">
+                  Have a suggestion, spotted an issue, or want more Python
+                  challenges? Share your thoughts with us.
+                </Typography>
+              </Box>
+            </Stack>
+            <Button
+              component="a"
+              href={feedbackFormUrl}
               target="_blank"
-              sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75 }}
+              rel="noopener noreferrer"
+              variant="outlined"
+              endIcon={<OpenInNewIcon />}
+              sx={{
+                flexShrink: 0,
+                borderColor: 'rgba(37,99,235,0.28)',
+                color: '#1e3a8a',
+                fontWeight: 700,
+                '&:hover': {
+                  borderColor: '#2563eb',
+                  bgcolor: 'rgba(37,99,235,0.06)',
+                },
+              }}
             >
-              <GitHubIcon fontSize="small" />
-              GitHub
-            </Link>
+              Give feedback
+            </Button>
           </Stack>
-        </Container>
-      </Box>
+        </Box>
+      </Container>
     </Box>
   );
 }

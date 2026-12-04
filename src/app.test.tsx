@@ -60,4 +60,18 @@ describe('App', () => {
       expect(screen.getByText(correctAnswerLabel)).toBeInTheDocument();
     });
   });
+
+  it('renders the feedback section with the feedback form link', () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: /feedback/i }),
+    ).toBeInTheDocument();
+    const feedbackLink = screen.getByRole('link', { name: /give feedback/i });
+    expect(feedbackLink).toHaveAttribute(
+      'href',
+      'https://docs.google.com/forms/d/e/1FAIpQLScb-Yd2cDfdBMVCYqvwDVx8IZrwrOP9Jdmh_oMQBMxG3P4vMA/viewform?usp=publish-editor',
+    );
+    expect(feedbackLink).toHaveAttribute('target', '_blank');
+  });
 });
